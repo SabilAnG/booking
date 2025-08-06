@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validasi Booking | Diengcool</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .ktp-preview {
+      border: 2px dashed #e5e7eb;
+      border-radius: 8px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .ktp-preview:hover {
+      border-color: #ea580c;
+      background-color: #fffbeb;
+    }
+    
+    .ktp-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar (Konsisten dengan index) -->
+  <nav class="flex items-center justify-between px-4 md:px-6 py-4 bg-white shadow-sm sticky top-0 z-50">
+    <div class="text-orange-600 font-bold text-xl flex items-center">
+      <i class="fas fa-mountain text-2xl mr-2"></i>
+      Diengcool
+    </div>
+    <a href="index.html" class="text-sm text-orange-500 hover:underline">&larr; Kembali ke Beranda</a>
+  </nav>
+
+  <!-- Header dengan Breadcrumb -->
+  <div class="max-w-6xl mx-auto mt-4 px-4">
+    <h1 class="text-sm font-semibold text-gray-600">
+      <a href="index.html" class="text-orange-500 hover:underline">Diengcool Booking</a> 
+      &raquo; 
+      <a href="detail.html" class="text-orange-500 hover:underline">Villa Dieng Asoka</a> 
+      &raquo; 
+      <span class="text-gray-800">Validasi Booking</span>
+    </h1>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Form Booking -->
+      <div class="md:col-span-2">
+        <div class="bg-white shadow-lg rounded-xl p-6">
+          <h2 class="text-xl font-semibold text-gray-700 mb-4">Formulir Booking</h2>
+          <form id="bookingForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+                <input type="text" id="nama" required 
+                       class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" 
+                       placeholder="Contoh: Andi Setiawan">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1">No. Telepon</label>
+                <input type="tel" id="telp" required 
+                       class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" 
+                       placeholder="Contoh: 081234567890">
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" id="email" required 
+                     class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" 
+                     placeholder="Contoh: andi@email.com">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-1">Tanggal Booking</label>
+              <input type="text" id="rangeTanggal" 
+                     class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" 
+                     placeholder="Pilih tanggal check-in dan check-out" required>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-1">Upload KTP</label>
+              <div class="ktp-preview" id="ktpPreview">
+                <div class="text-center">
+                  <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                  <p class="text-sm text-gray-500">Klik untuk mengunggah KTP</p>
+                  <p class="text-xs text-gray-400 mt-1">Format: JPG/PNG, maks. 2MB</p>
+                </div>
+              </div>
+              <input type="file" id="ktp" accept="image/*" class="hidden" required>
+            </div>
+            
+            <button type="submit" 
+                    class="mt-4 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg w-full shadow-md transition">
+              Lanjutkan Pembayaran
+            </button>
+          </form>
+
+          <!-- Success Message -->
+          <div id="successMessage" class="hidden mt-6 p-4 bg-green-50 text-green-700 rounded-lg text-center">
+            <i class="fas fa-check-circle text-2xl mb-2"></i>
+            <p class="font-semibold">Booking berhasil divalidasi!</p>
+            <p>Anda akan diarahkan ke halaman pembayaran.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ringkasan Booking -->
+      <div class="md:col-span-1">
+        <div class="bg-white shadow-lg rounded-xl p-6 sticky top-24">
+          <h2 class="text-xl font-semibold text-gray-700 mb-4">Ringkasan Booking</h2>
+          
+          <!-- Card Penginapan -->
+          <div class="flex gap-4 border-b pb-4 mb-4">
+            <div class="flex-shrink-0">
+              <img src="https://diengcool.co/_nuxt/image/926be3.jpg" 
+                   alt="Villa Dieng Asoka" 
+                   class="w-20 h-20 rounded-lg object-cover">
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-800">Villa Dieng Asoka Syariah</h3>
+              <p class="text-sm text-gray-600">Dieng, Banjarnegara</p>
+              <div class="flex items-center mt-1">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="text-xs text-gray-500 ml-1">4.85 (142)</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Detail Pemesanan -->
+          <div class="space-y-3">
+            <h3 class="font-semibold text-gray-700">Detail Pemesanan</h3>
+            <div class="flex justify-between text-sm">
+              <span>Check-in</span>
+              <span class="font-medium">06 Agu 2025</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Check-out</span>
+              <span class="font-medium">09 Agu 2025</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Durasi</span>
+              <span class="font-medium">3 Malam</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Jumlah Unit</span>
+              <span class="font-medium">1 Unit</span>
+            </div>
+          </div>
+          
+          <!-- Harga -->
+          <div class="mt-6 pt-4 border-t">
+            <div class="flex justify-between text-sm mb-1">
+              <span>Harga (3 malam)</span>
+              <span>Rp 11.700.000</span>
+            </div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Diskon</span>
+              <span class="text-green-600">- Rp 300.000</span>
+            </div>
+            <div class="flex justify-between font-bold mt-3 pt-3 border-t">
+              <span>Total Pembayaran</span>
+              <span>Rp 11.400.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (Konsisten dengan index) -->
+  <footer class="bg-white border-t pt-10 pb-6 px-6 mt-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center">
+        <div class="text-orange-600 font-bold text-2xl mb-2 flex items-center justify-center">
+          <i class="fas fa-mountain text-3xl mr-2"></i> Diengcool Booking
+        </div>
+        <p class="text-center text-sm text-gray-500 mb-6 max-w-2xl mx-auto">Pilih, Pesan, Dan Nikmati Liburan Di Dieng Nyaman, Tenang Dan Berkesan.</p>
+      </div>
+
+      <!-- Grid Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <!-- Tentang Kami -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Tentang Kami</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">Selamat datang di diengcool, situs reservasi kabin, homestay, dan villa di Dieng Plateau yang menawarkan beragam pilihan akomodasi...</p>
+          <a href="#" class="text-orange-600 hover:underline font-medium">Selengkapnya Tentang Diengcool</a>
+        </div>
+        
+        <!-- Kontak -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Kontak Kami</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-orange-500 mt-1 mr-3"></i>
+              <span>Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt text-orange-500 mr-3"></i>
+              <span>+62 812-3456-7890</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-orange-500 mr-3"></i>
+              <span>info@diengcool.com</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Link Cepat -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Link Cepat</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Jeep Trip</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Paket Wisata</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Cara Pemesanan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Syarat & Ketentuan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Berlangganan</h3>
+          <p class="text-gray-600 mb-3">Dapatkan promo dan penawaran terbaik</p>
+          <div class="flex">
+            <input 
+              type="email" 
+              placeholder="Email Anda" 
+              class="border rounded-l-lg px-4 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-orange-400"
+              aria-label="Email untuk berlangganan"
+            >
+            <button class="bg-orange-500 text-white px-4 rounded-r-lg">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t pt-6">
+        <!-- Sosial Media -->
+        <div class="flex justify-center gap-6 my-6 text-2xl text-gray-700">
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <!-- Dukungan -->
+        <div class="text-center text-sm text-gray-500 mb-6">
+          <p class="mb-3">Didukung oleh:</p>
+          <div class="flex justify-center gap-6 items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Negara_Indonesia_%28BNI%29_logo.svg/2560px-Bank_Negara_Indonesia_%28BNI%29_logo.svg.png" alt="BNI" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Midtrans_logo.svg/2560px-Midtrans_logo.svg.png" alt="Midtrans" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BANK_BRI_logo.svg/1280px-BANK_BRI_logo.svg.png" alt="BRI" class="h-8">
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center text-xs text-gray-400">
+          <p>&copy; <strong>Diengcool Booking</strong> 2015 - 2025</p>
+          <p class="mt-1">Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456, Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Inisialisasi flatpickr
+    flatpickr("#rangeTanggal", {
+      mode: "range",
+      dateFormat: "Y-m-d",
+      minDate: "today",
+      defaultDate: ["2025-08-06", "2025-08-09"]
+    });
+
+    // Preview KTP
+    const ktpInput = document.getElementById('ktp');
+    const ktpPreview = document.getElementById('ktpPreview');
+    
+    ktpPreview.addEventListener('click', () => {
+      ktpInput.click();
+    });
+    
+    ktpInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          ktpPreview.innerHTML = `<img src="${e.target.result}" alt="Preview KTP">`;
+        }
+        
+        reader.readAsDataURL(this.files[0]);
+      }
+    });
+
+    const form = document.getElementById('bookingForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      
+      // Validasi sederhana
+      const ktp = document.getElementById('ktp').files[0];
+      const tanggal = document.getElementById('rangeTanggal').value;
+      const nama = document.getElementById('nama').value;
+      const email = document.getElementById('email').value;
+      const telp = document.getElementById('telp').value;
+      
+      if (!ktp || !tanggal || !nama || !email || !telp) {
+        alert("Mohon isi semua data dengan lengkap.");
+        return;
+      }
+
+      // Jika validasi berhasil, tampilkan pesan sukses
+      form.classList.add('hidden');
+      successMessage.classList.remove('hidden');
+      
+      // Redirect setelah 3 detik
+      setTimeout(() => {
+        window.location.href = 'pembayaran.html';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

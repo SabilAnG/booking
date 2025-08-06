@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halaman Pembayaran</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .payment-method {
+      transition: all 0.2s ease;
+    }
+    
+    .payment-method:hover, .payment-method.active {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.3);
+    }
+    
+    .payment-option {
+      transition: all 0.2s ease;
+    }
+    
+    .payment-option:hover, .payment-option.active {
+      border-color: #ea580c;
+      background-color: #ffedd5;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar (Konsisten dengan index) -->
+  <nav class="flex items-center justify-between px-4 md:px-6 py-4 bg-white shadow-sm sticky top-0 z-50">
+    <div class="text-orange-600 font-bold text-xl flex items-center">
+      <i class="fas fa-mountain text-2xl mr-2"></i>
+      Diengcool
+    </div>
+    <a href="index.html" class="text-sm text-orange-500 hover:underline">&larr; Kembali ke Beranda</a>
+  </nav>
+
+  <!-- Header dengan Breadcrumb -->
+  <div class="max-w-6xl mx-auto mt-4 px-4">
+    <h1 class="text-sm font-semibold text-gray-600">
+      <a href="index.html" class="text-orange-500 hover:underline">Diengcool Booking</a> 
+      &raquo; 
+      <a href="detail.html" class="text-orange-500 hover:underline">Villa Dieng Asoka</a> 
+      &raquo; 
+      <a href="validasi-booking.html" class="text-orange-500 hover:underline">Validasi Booking</a>
+      &raquo; 
+      <span class="text-gray-800">Pembayaran</span>
+    </h1>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Detail Pesanan & Pembayaran -->
+      <div class="md:col-span-2">
+        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+          <h1 class="text-2xl font-bold text-orange-600 mb-6 text-center">Pembayaran</h1>
+          
+          <!-- Detail Pesanan -->
+          <div class="border-b pb-4 mb-4">
+            <h2 class="text-lg font-semibold text-orange-700 mb-3">Detail Pesanan</h2>
+            <div class="flex gap-4">
+              <div class="flex-shrink-0">
+                <img src="https://diengcool.co/_nuxt/image/926be3.jpg" 
+                     alt="Villa Dieng Asoka" 
+                     class="w-20 h-20 rounded-lg object-cover">
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-gray-800">Villa Mokhson Asoka 2</h3>
+                <div class="flex items-center mt-1">
+                  <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                  <span class="text-xs text-gray-500 ml-1">4.85 (142)</span>
+                </div>
+                <ul class="text-sm text-gray-600 mt-2 space-y-1">
+                  <li><i class="far fa-calendar-check text-orange-500 mr-2"></i> Check-in: 5 Agustus 2025</li>
+                  <li><i class="far fa-calendar-times text-orange-500 mr-2"></i> Check-out: 6 Agustus 2025</li>
+                  <li><i class="far fa-moon text-orange-500 mr-2"></i> 1 malam</li>
+                  <li><i class="fas fa-user-friends text-orange-500 mr-2"></i> 4 orang</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Rincian Harga -->
+          <div class="mb-6">
+            <h2 class="text-lg font-semibold text-orange-700 mb-3">Rincian Harga</h2>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span>Harga (1 malam)</span>
+                <span>Rp 11.700.000</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Diskon</span>
+                <span class="text-green-600">- Rp 300.000</span>
+              </div>
+              <div class="flex justify-between font-bold mt-2 pt-2 border-t">
+                <span>Total Pembayaran</span>
+                <span class="text-orange-600">Rp 11.400.000</span>
+              </div>
+              <div class="text-right text-xs text-red-600 mt-1">
+                <i class="fas fa-exclamation-circle mr-1"></i> Kadaluarsa: 5 Agustus 2025, 23:59 WIB
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Metode Pembayaran -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+          <h2 class="text-lg font-semibold text-orange-700 mb-4 text-center">Pilih Metode Pembayaran</h2>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-pointer">
+              <img src="https://upload.wikimedia.org/wikipedia/id/thumb/5/55/BNI_logo.svg/2560px-BNI_logo.svg.png" alt="BNI" class="h-6 mb-2"/>
+              <span class="text-xs">Transfer Bank</span>
+            </div>
+            <div class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-pointer">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bank_Mandiri_logo_2016.svg/2560px-Bank_Mandiri_logo_2016.svg.png" alt="Mandiri" class="h-6 mb-2"/>
+              <span class="text-xs">Transfer Bank</span>
+            </div>
+            <div class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-button">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/BRI_2020.svg" alt="BRI" class="h-6 mb-2"/>
+              <span class="text-xs">Transfer Bank</span>
+            </div>
+            <div class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-pointer">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Permata_Bank_%282024%29.svg/2560px-Permata_Bank_%282024%29.svg.png" alt="Permata" class="h-6 mb-2"/>
+              <span class="text-xs">Transfer Bank</span>
+            </div>
+            <div class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-pointer">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/CIMB_Niaga_logo.svg" alt="CIMB" class="h-6 mb-2"/>
+              <span class="text-xs">Transfer Bank</span>
+            </div>
+            <div onclick="openQRIS()" class="payment-method border rounded-lg p-3 flex flex-col items-center justify-center cursor-pointer">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Logo_QRIS.svg/1200px-Logo_QRIS.svg.png" alt="QRIS" class="h-6 mb-2"/>
+              <span class="text-xs">QRIS</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Opsi Pembayaran -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h2 class="text-lg font-semibold text-orange-700 mb-4 text-center">Pilih Opsi Pembayaran</h2>
+          
+          <div class="payment-option border-2 border-orange-500 bg-orange-100 rounded-lg p-4 mb-4 cursor-pointer active" id="dpOption">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-semibold text-orange-700">DP (50%) = Rp 5.850.000</p>
+                <p class="text-xs text-orange-600 mt-1">Bayar sebagian dahulu. Pelunasan sebelum check-in.</p>
+              </div>
+              <div class="flex items-center h-5">
+                <div class="w-5 h-5 rounded-full border-2 border-orange-500 flex items-center justify-center">
+                  <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="payment-option border border-gray-300 rounded-lg p-4 cursor-pointer" id="fullOption">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-semibold text-gray-700">Bayar Lunas</p>
+                <p class="text-xs text-gray-500 mt-1">Bayar seluruh total sekarang juga.</p>
+              </div>
+              <div class="flex items-center h-5">
+                <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                  <div class="w-3 h-3 rounded-full bg-white hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ringkasan & Button -->
+      <div class="md:col-span-1">
+        <div class="sticky top-24 bg-white rounded-xl shadow-md p-6">
+          <h2 class="text-lg font-semibold text-gray-700 mb-4">Ringkasan Pembayaran</h2>
+          
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span>Subtotal</span>
+              <span>Rp 11.700.000</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Diskon</span>
+              <span class="text-green-600">- Rp 300.000</span>
+            </div>
+            <div class="flex justify-between font-bold mt-3 pt-3 border-t">
+              <span>Total Pembayaran</span>
+              <span class="text-orange-600">Rp 11.400.000</span>
+            </div>
+            
+            <!-- Opsi yang dipilih -->
+            <div id="selectedOption" class="mt-4 p-3 bg-orange-50 rounded-lg">
+              <p class="text-sm font-semibold text-orange-700">DP (50%)</p>
+              <p class="text-lg font-bold text-orange-700 mt-1">Rp 5.850.000</p>
+              <p class="text-xs text-gray-500 mt-1">Pelunasan sebelum: 4 Agustus 2025</p>
+            </div>
+            
+            <button onclick="submitPayment()" 
+                    class="mt-6 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg shadow-md transition">
+              Konfirmasi Pembayaran
+            </button>
+            
+            <div class="text-center text-xs text-gray-500 mt-3">
+              <i class="fas fa-lock mr-1"></i> Data pembayaran Anda aman dan terenkripsi
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Popup QRIS -->
+  <div id="qrisPopup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white p-6 rounded-xl shadow-lg relative w-[90%] max-w-md">
+      <button onclick="closeQRIS()" class="absolute top-2 right-2 text-gray-400 hover:text-black text-xl">&times;</button>
+      <h2 class="text-center text-lg font-bold text-orange-700 mb-4">Scan QRIS</h2>
+      <div class="text-center mb-2">
+        <div class="text-lg font-bold text-orange-600 mb-1">Rp 5.850.000</div>
+        <div class="text-sm text-gray-500">(DP 50%)</div>
+      </div>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=contoh-pembayaran" alt="QRIS Code" class="mx-auto mb-2"/>
+      <p class="text-center text-sm text-gray-500">Gunakan aplikasi e-wallet seperti Dana, GoPay, OVO, dll.</p>
+    </div>
+  </div>
+
+  <!-- Footer (Konsisten dengan index) -->
+  <footer class="bg-white border-t pt-10 pb-6 px-6 mt-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center">
+        <div class="text-orange-600 font-bold text-2xl mb-2 flex items-center justify-center">
+          <i class="fas fa-mountain text-3xl mr-2"></i> Diengcool Booking
+        </div>
+        <p class="text-center text-sm text-gray-500 mb-6 max-w-2xl mx-auto">Pilih, Pesan, Dan Nikmati Liburan Di Dieng Nyaman, Tenang Dan Berkesan.</p>
+      </div>
+
+      <!-- Grid Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <!-- Tentang Kami -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Tentang Kami</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">Selamat datang di diengcool, situs reservasi kabin, homestay, dan villa di Dieng Plateau yang menawarkan beragam pilihan akomodasi...</p>
+          <a href="#" class="text-orange-600 hover:underline font-medium">Selengkapnya Tentang Diengcool</a>
+        </div>
+        
+        <!-- Kontak -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Kontak Kami</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-orange-500 mt-1 mr-3"></i>
+              <span>Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt text-orange-500 mr-3"></i>
+              <span>+62 812-3456-7890</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-orange-500 mr-3"></i>
+              <span>info@diengcool.com</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Link Cepat -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Link Cepat</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Jeep Trip</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Paket Wisata</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Cara Pemesanan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Syarat & Ketentuan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Berlangganan</h3>
+          <p class="text-gray-600 mb-3">Dapatkan promo dan penawaran terbaik</p>
+          <div class="flex">
+            <input 
+              type="email" 
+              placeholder="Email Anda" 
+              class="border rounded-l-lg px-4 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-orange-400"
+              aria-label="Email untuk berlangganan"
+            >
+            <button class="bg-orange-500 text-white px-4 rounded-r-lg">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t pt-6">
+        <!-- Sosial Media -->
+        <div class="flex justify-center gap-6 my-6 text-2xl text-gray-700">
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <!-- Dukungan -->
+        <div class="text-center text-sm text-gray-500 mb-6">
+          <p class="mb-3">Didukung oleh:</p>
+          <div class="flex justify-center gap-6 items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Negara_Indonesia_%28BNI%29_logo.svg/2560px-Bank_Negara_Indonesia_%28BNI%29_logo.svg.png" alt="BNI" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Midtrans_logo.svg/2560px-Midtrans_logo.svg.png" alt="Midtrans" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BANK_BRI_logo.svg/1280px-BANK_BRI_logo.svg.png" alt="BRI" class="h-8">
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center text-xs text-gray-400">
+          <p>&copy; <strong>Diengcool Booking</strong> 2015 - 2025</p>
+          <p class="mt-1">Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456, Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fungsi untuk popup QRIS
+    function openQRIS() {
+      document.getElementById('qrisPopup').classList.remove('hidden');
+    }
+    
+    function closeQRIS() {
+      document.getElementById('qrisPopup').classList.add('hidden');
+    }
+    
+    // Fungsi untuk memilih opsi pembayaran
+    const dpOption = document.getElementById('dpOption');
+    const fullOption = document.getElementById('fullOption');
+    const selectedOptionDiv = document.getElementById('selectedOption');
+    
+    dpOption.addEventListener('click', () => {
+      dpOption.classList.add('active');
+      fullOption.classList.remove('active');
+      
+      selectedOptionDiv.innerHTML = `
+        <p class="text-sm font-semibold text-orange-700">DP (50%)</p>
+        <p class="text-lg font-bold text-orange-700 mt-1">Rp 5.850.000</p>
+        <p class="text-xs text-gray-500 mt-1">Pelunasan sebelum: 4 Agustus 2025</p>
+      `;
+    });
+    
+    fullOption.addEventListener('click', () => {
+      fullOption.classList.add('active');
+      dpOption.classList.remove('active');
+      
+      selectedOptionDiv.innerHTML = `
+        <p class="text-sm font-semibold text-orange-700">Bayar Lunas</p>
+        <p class="text-lg font-bold text-orange-700 mt-1">Rp 11.400.000</p>
+        <p class="text-xs text-gray-500 mt-1">Pembayaran lunas</p>
+      `;
+    });
+    
+    // Fungsi submit pembayaran
+    function submitPayment() {
+      alert("Pembayaran berhasil dikonfirmasi! Silahkan lakukan pembayaran.");
+      // window.location.href = "invoice.html";
+    }
+  </script>
+</body>
+</html>

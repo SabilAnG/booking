@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diengcool Booking - Filter Responsif</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f9fafb;
+    }
+    
+    .aspect-card {
+      aspect-ratio: 4/3;
+    }
+    
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    
+    input:focus, button:focus {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
+    }
+    
+    /* Filter Desktop */
+    .desktop-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 16px 20px;
+      margin-top: 12px;
+    }
+    
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      position: relative;
+    }
+    
+    .filter-btn:hover {
+      border-color: #ea580c;
+      color: #ea580c;
+    }
+    
+    .filter-btn.active {
+      background: #ea580c;
+      color: white;
+      border-color: #ea580c;
+    }
+    
+    .filter-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 8px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      min-width: 180px;
+      z-index: 100;
+      display: none;
+      padding: 12px 0;
+    }
+    
+    .filter-btn.active .filter-dropdown {
+      display: block;
+    }
+    
+    .filter-option {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .filter-option:hover {
+      background: #ffedd5;
+      color: #ea580c;
+    }
+    
+    /* Filter Mobile */
+    .mobile-filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 200px;
+    }
+    
+    .mobile-filter-btn:hover {
+      border-color: #ea580c;
+      color: #ea580c;
+    }
+    
+    .mobile-filter-btn.active {
+      background: #ea580c;
+      color: white;
+      border-color: #ea580c;
+    }
+    
+    .mobile-filter-panel {
+      display: none;
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin: 12px 16px;
+    }
+    
+    .mobile-filter-panel.active {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .mobile-filter-group {
+      margin-bottom: 0;
+    }
+    
+    .mobile-filter-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .mobile-filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .mobile-filter-option {
+      padding: 8px 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .mobile-filter-option:hover,
+    .mobile-filter-option.active {
+      background: #ffedd5;
+      color: #ea580c;
+    }
+    
+    /* Menu Tipe */
+    .tabs-container {
+      overflow-x: auto;
+      padding: 8px 4px;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+    
+    .tabs-container::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+    
+    .tabs-scroll {
+      display: inline-flex;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+    
+    .tab-item {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      background: #f5f5f5;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    
+    .tab-item.active {
+      background: #ea580c;
+      color: white;
+    }
+    
+    /* Slider */
+    .slider-container {
+      position: relative;
+      padding: 0 40px;
+    }
+    
+    .swiper-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .swiper-button:hover {
+      background: #f97316;
+      color: white;
+    }
+    
+    .swiper-button-prev {
+      left: 0;
+    }
+    
+    .swiper-button-next {
+      right: 0;
+    }
+    
+    /* Responsif */
+    @media (max-width: 767px) {
+      .desktop-filter {
+        display: none;
+      }
+      
+      .slider-container {
+        padding: 0 30px;
+      }
+      
+      .swiper-button {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .mobile-filter-section {
+        display: none;
+      }
+      
+      .tabs-container {
+        display: block;
+        overflow: visible;
+      }
+      
+      .tabs-scroll {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .tab-item {
+        flex-shrink: 1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-4 md:px-6 py-4 bg-white shadow-sm sticky top-0 z-50">
+    <div class="text-orange-600 font-bold text-xl flex items-center">
+      <i class="fas fa-mountain text-2xl mr-2"></i>
+      Diengcool
+    </div>
+    
+    <div class="relative w-1/2 md:w-1/3">
+      <input 
+        type="text" 
+        placeholder="Cari penginapan..." 
+        class="pl-10 pr-4 py-2 rounded-full border w-full text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" 
+        aria-label="Cari penginapan"
+      />
+      <i class="fas fa-search text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"></i>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="bg-orange-600 py-10 px-4 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2">Temukan Penginapan Terbaikmu</h1>
+      <p class="text-base text-orange-100 mb-6">Booking mudah dan cepat di destinasi favorit kamu</p>
+
+      <div class="bg-white p-4 rounded-xl shadow-lg border">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="md:col-span-2">
+            <label for="tanggal" class="text-sm text-gray-500 mb-1 block text-left">Tanggal Check-in</label>
+            <input 
+              type="date" 
+              id="tanggal" 
+              class="border rounded-lg px-3 py-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" 
+              value="2025-07-31"
+              aria-label="Pilih tanggal check-in"
+            >
+          </div>
+          
+          <div>
+            <label for="durasi" class="text-sm text-gray-500 mb-1 block text-left">Durasi (malam)</label>
+            <input 
+              type="number" 
+              id="durasi" 
+              min="1" 
+              max="30" 
+              class="border rounded-lg px-3 py-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" 
+              value="3"
+              aria-label="Durasi menginap"
+            >
+          </div>
+          
+          <div class="flex items-end">
+            <button 
+              class="flex items-center justify-center gap-2 text-sm text-white bg-gray-500 hover:bg-gray-600 px-4 py-2.5 rounded-lg shadow w-full transition h-[42px]"
+              aria-label="Hapus filter"
+            >
+              <i class="fas fa-times-circle"></i>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter Desktop -->
+  <div class="desktop-filter">
+    <div class="filter-btn" id="filter-harga">
+      <i class="fas fa-tag"></i> Harga
+      <div class="filter-dropdown">
+        <div class="filter-option">
+          <i class="fas fa-arrow-down"></i> Termurah
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-arrow-up"></i> Termahal
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-sliders-h"></i> Rentang Harga
+        </div>
+      </div>
+    </div>
+    
+    <div class="filter-btn" id="filter-kapasitas">
+      <i class="fas fa-user-friends"></i> Kapasitas
+      <div class="filter-dropdown">
+        <div class="filter-option">
+          <i class="fas fa-user"></i> 1 Orang
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-user-friends"></i> 2 Orang
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-users"></i> 3+ Orang
+        </div>
+      </div>
+    </div>
+    
+    <div class="filter-btn" id="filter-kamar">
+      <i class="fas fa-bed"></i> Kamar
+      <div class="filter-dropdown">
+        <div class="filter-option">
+          <i class="fas fa-bed"></i> 1 Kamar
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-bed"></i> 2 Kamar
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-bed"></i> 3+ Kamar
+        </div>
+      </div>
+    </div>
+    
+    <div class="filter-btn" id="filter-wisata">
+      <i class="fas fa-map-marker-alt"></i> Dekat Wisata
+      <div class="filter-dropdown">
+        <div class="filter-option">
+          <i class="fas fa-mountain"></i> Sikunir
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-archway"></i> Candi
+        </div>
+        <div class="filter-option">
+          <i class="fas fa-fire"></i> Kawah
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Mobile -->
+  <div class="mobile-filter-section py-3 px-4">
+    <button 
+      id="mobile-filter-btn"
+      class="mobile-filter-btn"
+    >
+      <i class="fas fa-filter"></i> Filter Penginapan
+    </button>
+    
+    <div id="mobile-filter-panel" class="mobile-filter-panel">
+      <!-- Harga -->
+      <div class="mobile-filter-group">
+        <div class="mobile-filter-title">
+          <i class="fas fa-tag mr-2 text-orange-500"></i> Harga
+        </div>
+        <div class="mobile-filter-options">
+          <div class="mobile-filter-option" data-filter="harga" data-value="termurah">Termurah</div>
+          <div class="mobile-filter-option" data-filter="harga" data-value="termahal">Termahal</div>
+          <div class="mobile-filter-option" data-filter="harga" data-value="rentang">Rentang Harga</div>
+        </div>
+      </div>
+      
+      <!-- Kapasitas -->
+      <div class="mobile-filter-group">
+        <div class="mobile-filter-title">
+          <i class="fas fa-user-friends mr-2 text-orange-500"></i> Kapasitas
+        </div>
+        <div class="mobile-filter-options">
+          <div class="mobile-filter-option" data-filter="kapasitas" data-value="1">1 Orang</div>
+          <div class="mobile-filter-option" data-filter="kapasitas" data-value="2">2 Orang</div>
+          <div class="mobile-filter-option" data-filter="kapasitas" data-value="3">3+ Orang</div>
+        </div>
+      </div>
+      
+      <!-- Kamar -->
+      <div class="mobile-filter-group">
+        <div class="mobile-filter-title">
+          <i class="fas fa-bed mr-2 text-orange-500"></i> Kamar
+        </div>
+        <div class="mobile-filter-options">
+          <div class="mobile-filter-option" data-filter="kamar" data-value="1">1 Kamar</div>
+          <div class="mobile-filter-option" data-filter="kamar" data-value="2">2 Kamar</div>
+          <div class="mobile-filter-option" data-filter="kamar" data-value="3">3+ Kamar</div>
+        </div>
+      </div>
+      
+      <!-- Wisata -->
+      <div class="mobile-filter-group">
+        <div class="mobile-filter-title">
+          <i class="fas fa-map-marker-alt mr-2 text-orange-500"></i> Dekat Wisata
+        </div>
+        <div class="mobile-filter-options">
+          <div class="mobile-filter-option" data-filter="wisata" data-value="sikunir">Sikunir</div>
+          <div class="mobile-filter-option" data-filter="wisata" data-value="candi">Candi</div>
+          <div class="mobile-filter-option" data-filter="wisata" data-value="kawah">Kawah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Tersedia -->
+  <div class="bg-green-100 border-l-4 border-green-400 text-green-800 mx-4 p-4 rounded text-sm mb-6 shadow-sm flex items-start">
+    <i class="fas fa-check-circle text-green-500 mt-0.5 mr-2"></i>
+    <div>
+      <strong>69 Unit tersedia</strong> untuk <strong>31 Juli 2025</strong> - <strong>3 malam</strong>
+    </div>
+  </div>
+
+  <!-- Tabs - Menu Tipe -->
+  <div class="tabs-container px-4 mb-6">
+    <div class="tabs-scroll">
+      <div class="tab-item active">Semua Tipe</div>
+      <div class="tab-item">Villa</div>
+      <div class="tab-item">Kabin</div>
+      <div class="tab-item">Homestay</div>
+      <div class="tab-item">Hotel</div>
+      <div class="tab-item">Apartemen</div>
+      <div class="tab-item">Guest House</div>
+      <div class="tab-item">Glamping</div>
+      <div class="tab-item bg-green-500 text-white">
+        <i class="fas fa-gift mr-1"></i> Promo!
+      </div>
+    </div>
+  </div>
+
+  <!-- Terakhir Dilihat -->
+  <section class="bg-orange-50 px-4 py-6 rounded-xl mb-6 shadow-inner">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="font-semibold text-base text-gray-700 flex items-center">
+        <i class="fas fa-history text-orange-500 mr-2"></i> Terakhir Dilihat
+      </h2>
+      <a href="#" class="text-red-500 text-xs hover:underline flex items-center">
+        <i class="fas fa-trash-alt mr-1"></i> Hapus Riwayat
+      </a>
+    </div>
+
+    <div class="slider-container">
+      <div class="swiper terakhirDilihatSlider">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide" style="width: auto;">
+            <div class="flex gap-3 bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition duration-200 p-2 w-[260px]">
+              <img 
+                src="https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/2023/08/12/Cabilion-Dieng-3001401082.jpg" 
+                alt="Bobo Deluxe - Penginapan untuk 2 orang" 
+                class="w-24 h-24 object-cover rounded-md"
+                loading="lazy"
+              >
+              <div class="flex flex-col justify-between text-xs text-gray-700">
+                <div>
+                  <div class="font-semibold text-sm leading-snug">Bobo Deluxe</div>
+                  <div class="text-gray-500 flex items-center mt-1">
+                    <i class="fas fa-user text-xs mr-1"></i> max. 2 orang
+                  </div>
+                </div>
+                <div>
+                  <div class="text-green-600 font-bold text-sm mt-1">Rp 756.000</div>
+                  <div class="text-gray-400 text-[10px] mt-1 flex items-center">
+                    <i class="far fa-clock mr-1"></i> Dilihat 12 menit lalu
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide" style="width: auto;">
+            <div class="flex gap-3 bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition duration-200 p-2 w-[260px]">
+              <img 
+                src="https://diengcool.co/_nuxt/image/926be3.jpg" 
+                alt="Penginapan Syariah - Penginapan untuk 2 orang" 
+                class="w-24 h-24 object-cover rounded-md"
+                loading="lazy"
+              >
+              <div class="flex flex-col justify-between text-xs text-gray-700">
+                <div>
+                  <div class="font-semibold text-sm leading-snug">Penginapan Syariah</div>
+                  <div class="text-gray-500 flex items-center mt-1">
+                    <i class="fas fa-user text-xs mr-1"></i> max. 2 orang
+                  </div>
+                </div>
+                <div>
+                  <div class="text-green-600 font-bold text-sm mt-1">Rp 300.000</div>
+                  <div class="text-gray-400 text-[10px] mt-1 flex items-center">
+                    <i class="far fa-clock mr-1"></i> Dilihat 16 menit lalu
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide" style="width: auto;">
+            <div class="flex gap-3 bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition duration-200 p-2 w-[260px]">
+              <img 
+                src="https://diengcool.co/_nuxt/image/926be3.jpg" 
+                alt="Homestay Murah - Penginapan untuk 3 orang" 
+                class="w-24 h-24 object-cover rounded-md"
+                loading="lazy"
+              >
+              <div class="flex flex-col justify-between text-xs text-gray-700">
+                <div>
+                  <div class="font-semibold text-sm leading-snug">Homestay Murah</div>
+                  <div class="text-gray-500 flex items-center mt-1">
+                    <i class="fas fa-user text-xs mr-1"></i> max. 3 orang
+                  </div>
+                </div>
+                <div>
+                  <div class="text-green-600 font-bold text-sm mt-1">Rp 350.000</div>
+                  <div class="text-gray-400 text-[10px] mt-1 flex items-center">
+                    <i class="far fa-clock mr-1"></i> Dilihat 30 menit lalu
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 4 -->
+          <div class="swiper-slide" style="width: auto;">
+            <div class="flex gap-3 bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition duration-200 p-2 w-[260px]">
+              <img 
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600" 
+                alt="Kabin Panorama - Penginapan untuk 4 orang" 
+                class="w-24 h-24 object-cover rounded-md"
+                loading="lazy"
+              >
+              <div class="flex flex-col justify-between text-xs text-gray-700">
+                <div>
+                  <div class="font-semibold text-sm leading-snug">Kabin Panorama</div>
+                  <div class="text-gray-500 flex items-center mt-1">
+                    <i class="fas fa-user text-xs mr-1"></i> max. 4 orang
+                  </div>
+                </div>
+                <div>
+                  <div class="text-green-600 font-bold text-sm mt-1">Rp 980.000</div>
+                  <div class="text-gray-400 text-[10px] mt-1 flex items-center">
+                    <i class="far fa-clock mr-1"></i> Dilihat 45 menit lalu
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 5 -->
+          <div class="swiper-slide" style="width: auto;">
+            <div class="flex gap-3 bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition duration-200 p-2 w-[260px]">
+              <img 
+                src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=600" 
+                alt="Villa Indah - Penginapan untuk 6 orang" 
+                class="w-24 h-24 object-cover rounded-md"
+                loading="lazy"
+              >
+              <div class="flex flex-col justify-between text-xs text-gray-700">
+                <div>
+                  <div class="font-semibold text-sm leading-snug">Villa Indah</div>
+                  <div class="text-gray-500 flex items-center mt-1">
+                    <i class="fas fa-user text-xs mr-1"></i> max. 6 orang
+                  </div>
+                </div>
+                <div>
+                  <div class="text-green-600 font-bold text-sm mt-1">Rp 1.250.000</div>
+                  <div class="text-gray-400 text-[10px] mt-1 flex items-center">
+                    <i class="far fa-clock mr-1"></i> Dilihat 1 jam lalu
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation buttons -->
+      <button class="swiper-button swiper-button-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="swiper-button swiper-button-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Grid Produk -->
+  <section class="px-4 mb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <a href="detail.html" class="product-card block bg-white border rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+        <div class="relative">
+          <div class="aspect-card">
+            <img 
+              src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/467/2023/11/17/Calla-Cabin-House-penginapan-murah-dan-estetik-yang-menyuguhkan-view-pegunungan-udaranya-sejuk-dan-dekat-kawasan-wisata-Dieng-1223473542.jpg" 
+              alt="Glamping Diengcool - Penginapan dekat Sikunir untuk 5 orang dengan 1 kamar dan 3 tempat tidur" 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+          <span class="absolute top-2 left-2 bg-white text-gray-700 text-xs px-2 py-1 rounded shadow flex items-center">
+            <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i> Sikunir
+          </span>
+          <div class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded">
+            -15%
+          </div>
+        </div>
+        <div class="p-4 text-sm">
+          <div class="text-green-600 text-xs font-semibold flex items-center">
+            <i class="fas fa-check-circle mr-1"></i> 2 Unit tersedia
+          </div>
+          <div class="font-bold leading-snug text-base mt-1">Glamping Diengcool</div>
+          <div class="text-xs text-gray-500 mb-2 flex flex-wrap gap-1">
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-door-open text-xs mr-1"></i> 1 kamar
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-bed text-xs mr-1"></i> 3 tempat tidur
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-user text-xs mr-1"></i> max. 5 orang
+            </span>
+          </div>
+          <div class="flex items-end">
+            <div class="text-orange-600 font-bold text-lg">Rp 700.000</div>
+            <div class="text-gray-400 text-xs line-through ml-2">Rp 820.000</div>
+          </div>
+          <div class="flex items-center mt-1">
+            <div class="flex text-yellow-400 mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <div class="text-xs text-gray-500">(142)</div>
+          </div>
+          <div class="text-green-500 text-xs font-medium mt-2 flex items-center">
+            <i class="fas fa-gift mr-1"></i> Weekend Special
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="detail.html" class="product-card block bg-white border rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+        <div class="relative">
+          <div class="aspect-card">
+            <img 
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=600" 
+              alt="Villa Panorama Dieng - Penginapan dekat Kawah untuk 6 orang dengan 3 kamar" 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+          <span class="absolute top-2 left-2 bg-white text-gray-700 text-xs px-2 py-1 rounded shadow flex items-center">
+            <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i> Kawah
+          </span>
+        </div>
+        <div class="p-4 text-sm">
+          <div class="text-green-600 text-xs font-semibold flex items-center">
+            <i class="fas fa-check-circle mr-1"></i> 5 Unit tersedia
+          </div>
+          <div class="font-bold leading-snug text-base mt-1">Villa Panorama Dieng</div>
+          <div class="text-xs text-gray-500 mb-2 flex flex-wrap gap-1">
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-door-open text-xs mr-1"></i> 3 kamar
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-user text-xs mr-1"></i> max. 6 orang
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-swimming-pool text-xs mr-1"></i> Kolam renang
+            </span>
+          </div>
+          <div class="text-orange-600 font-bold text-lg">Rp 1.250.000</div>
+          <div class="flex items-center mt-1">
+            <div class="flex text-yellow-400 mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+            <div class="text-xs text-gray-500">(89)</div>
+          </div>
+          <div class="text-green-500 text-xs font-medium mt-2 flex items-center">
+            <i class="fas fa-bolt mr-1"></i> Langsung Konfirmasi
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="detail.html" class="product-card block bg-white border rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+        <div class="relative">
+          <div class="aspect-card">
+            <img 
+              src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?q=80&w=600" 
+              alt="Kabin Asri - Penginapan dekat Candi untuk 4 orang dengan 2 kamar" 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+          <span class="absolute top-2 left-2 bg-white text-gray-700 text-xs px-2 py-1 rounded shadow flex items-center">
+            <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i> Candi
+          </span>
+          <div class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded">
+            PROMO
+          </div>
+        </div>
+        <div class="p-4 text-sm">
+          <div class="text-green-600 text-xs font-semibold flex items-center">
+            <i class="fas fa-check-circle mr-1"></i> 3 Unit tersedia
+          </div>
+          <div class="font-bold leading-snug text-base mt-1">Kabin Asri</div>
+          <div class="text-xs text-gray-500 mb-2 flex flex-wrap gap-1">
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-door-open text-xs mr-1"></i> 2 kamar
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-bed text-xs mr-1"></i> 2 tempat tidur
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-user text-xs mr-1"></i> max. 4 orang
+            </span>
+          </div>
+          <div class="flex items-end">
+            <div class="text-orange-600 font-bold text-lg">Rp 550.000</div>
+            <div class="text-gray-400 text-xs line-through ml-2">Rp 650.000</div>
+          </div>
+          <div class="flex items-center mt-1">
+            <div class="flex text-yellow-400 mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="text-xs text-gray-500">(210)</div>
+          </div>
+          <div class="text-green-500 text-xs font-medium mt-2 flex items-center">
+            <i class="fas fa-fire mr-1"></i> Populer
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="detail.html" class="product-card block bg-white border rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+        <div class="relative">
+          <div class="aspect-card">
+            <img 
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" 
+              alt="Homestay Keluarga - Penginapan untuk 8 orang dengan 4 kamar" 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+          <span class="absolute top-2 left-2 bg-white text-gray-700 text-xs px-2 py-1 rounded shadow flex items-center">
+            <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i> Pusat
+          </span>
+        </div>
+        <div class="p-4 text-sm">
+          <div class="text-green-600 text-xs font-semibold flex items-center">
+            <i class="fas fa-check-circle mr-1"></i> 1 Unit tersedia
+          </div>
+          <div class="font-bold leading-snug text-base mt-1">Homestay Keluarga</div>
+          <div class="text-xs text-gray-500 mb-2 flex flex-wrap gap-1">
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-door-open text-xs mr-1"></i> 4 kamar
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-user text-xs mr-1"></i> max. 8 orang
+            </span>
+            <span class="bg-gray-100 px-2 py-0.5 rounded flex items-center">
+              <i class="fas fa-car text-xs mr-1"></i> Parkir mobil
+            </span>
+          </div>
+          <div class="text-orange-600 font-bold text-lg">Rp 1.850.000</div>
+          <div class="flex items-center mt-1">
+            <div class="flex text-yellow-400 mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <div class="text-xs text-gray-500">(76)</div>
+          </div>
+          <div class="text-green-500 text-xs font-medium mt-2 flex items-center">
+            <i class="fas fa-percent mr-1"></i> Diskon Akhir Bulan
+          </div>
+        </div>
+      </a>
+    </div>
+    
+    <!-- Load More Button -->
+    <div class="text-center mt-8">
+      <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-medium transition shadow-md">
+        Muat Lebih Banyak
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t pt-10 pb-6 px-6 text-sm">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center">
+        <div class="text-orange-600 font-bold text-2xl mb-2 flex items-center justify-center">
+          <i class="fas fa-mountain text-3xl mr-2"></i> Diengcool Booking
+        </div>
+        <p class="text-center text-sm text-gray-500 mb-6 max-w-2xl mx-auto">Pilih, Pesan, Dan Nikmati Liburan Di Dieng Nyaman, Tenang Dan Berkesan.</p>
+      </div>
+
+      <!-- Grid Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <!-- Tentang Kami -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Tentang Kami</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">Selamat datang di diengcool, situs reservasi kabin, homestay, dan villa di Dieng Plateau yang menawarkan beragam pilihan akomodasi...</p>
+          <a href="#" class="text-orange-600 hover:underline font-medium">Selengkapnya Tentang Diengcool</a>
+        </div>
+        
+        <!-- Kontak -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Kontak Kami</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-orange-500 mt-1 mr-3"></i>
+              <span>Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt text-orange-500 mr-3"></i>
+              <span>+62 812-3456-7890</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-orange-500 mr-3"></i>
+              <span>info@diengcool.com</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Link Cepat -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Link Cepat</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Jeep Trip</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Paket Wisata</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Cara Pemesanan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Syarat & Ketentuan</a></li>
+            <li><a href="#" class="hover:text-orange-600 hover:underline">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Berlangganan</h3>
+          <p class="text-gray-600 mb-3">Dapatkan promo dan penawaran terbaik</p>
+          <div class="flex">
+            <input 
+              type="email" 
+              placeholder="Email Anda" 
+              class="border rounded-l-lg px-4 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-orange-400"
+              aria-label="Email untuk berlangganan"
+            >
+            <button class="bg-orange-500 text-white px-4 rounded-r-lg">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t pt-6">
+        <!-- Sosial Media -->
+        <div class="flex justify-center gap-6 my-6 text-2xl text-gray-700">
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" class="hover:text-orange-500 transition" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <!-- Dukungan -->
+        <div class="text-center text-sm text-gray-500 mb-6">
+          <p class="mb-3">Didukung oleh:</p>
+          <div class="flex justify-center gap-6 items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Negara_Indonesia_%28BNI%29_logo.svg/2560px-Bank_Negara_Indonesia_%28BNI%29_logo.svg.png" alt="BNI" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Midtrans_logo.svg/2560px-Midtrans_logo.svg.png" alt="Midtrans" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BANK_BRI_logo.svg/1280px-BANK_BRI_logo.svg.png" alt="BRI" class="h-8">
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center text-xs text-gray-400">
+          <p>&copy; <strong>Diengcool Booking</strong> 2015 - 2025</p>
+          <p class="mt-1">Dieng Kulon Rt. 01 Rw. 04, Batur Banjarnegara, Jawa Tengah 53456, Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize Swiper slider
+      const swiper = new Swiper('.terakhirDilihatSlider', {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        freeMode: true,
+        grabCursor: true,
+        breakpoints: {
+          640: {
+            spaceBetween: 20
+          },
+          1024: {
+            spaceBetween: 24
+          }
+        }
+      });
+      
+      // Desktop filter buttons
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          // Close other dropdowns
+          filterButtons.forEach(btn => {
+            if (btn !== this) {
+              btn.classList.remove('active');
+            }
+          });
+          
+          // Toggle current dropdown
+          this.classList.toggle('active');
+          e.stopPropagation();
+        });
+      });
+      
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function() {
+        filterButtons.forEach(btn => {
+          btn.classList.remove('active');
+        });
+      });
+      
+      // Mobile filter toggle
+      const mobileFilterBtn = document.getElementById('mobile-filter-btn');
+      const mobileFilterPanel = document.getElementById('mobile-filter-panel');
+      
+      if (mobileFilterBtn && mobileFilterPanel) {
+        mobileFilterBtn.addEventListener('click', function() {
+          const isExpanded = this.classList.toggle('active');
+          mobileFilterPanel.classList.toggle('active', isExpanded);
+          
+          if (isExpanded) {
+            this.innerHTML = '<i class="fas fa-filter"></i> Tutup Filter';
+          } else {
+            this.innerHTML = '<i class="fas fa-filter"></i> Filter Penginapan';
+          }
+        });
+      }
+      
+      // Mobile filter options
+      const filterOptions = document.querySelectorAll('.mobile-filter-option');
+      filterOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          this.classList.toggle('active');
+        });
+      });
+      
+      // Tab items interaction
+      const tabItems = document.querySelectorAll('.tab-item');
+      tabItems.forEach(item => {
+        item.addEventListener('click', function() {
+          tabItems.forEach(tab => tab.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
